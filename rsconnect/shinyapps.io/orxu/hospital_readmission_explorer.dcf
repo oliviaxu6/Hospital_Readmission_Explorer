@@ -1,0 +1,10 @@
+name: hospital_readmission_explorer
+title:
+username: orxu
+account: orxu
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 18613758
+bundleId: 12922129
+url: https://orxu.shinyapps.io/hospital_readmission_explorer/
+version: 1
