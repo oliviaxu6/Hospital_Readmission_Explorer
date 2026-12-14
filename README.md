@@ -1,8 +1,6 @@
-Hospital Readmission Explorer
-An interactive Shiny application exploring hospital readmission patterns using the Diabetes 130-US Hospitals dataset.
+Hospital Readmission Explorer: An interactive Shiny application exploring hospital readmission patterns using the Diabetes 130-US Hospitals dataset.
 
-Project Overview
-This application allows users to investigate relationships between patient demographics, hospital stays, admission characteristics, diabetes medication use, and hospital readmission.
+Project Overview: This application allows users to investigate relationships between patient demographics, hospital stays, admission characteristics, diabetes medication use, and hospital readmission.
 
 Features
 - Interactive filters for age, gender, race, admission type, readmission status, and length of stay
@@ -24,5 +22,4 @@ How to Run
 3. Install the required R packages if needed
 4. Open app.R and click Run App
 
-Dataset
-Diabetes 130-US Hospitals for Years 1999–2008.
+Dataset: Diabetes 130-US Hospitals for Years 1999–2008.
