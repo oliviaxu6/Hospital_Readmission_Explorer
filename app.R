@@ -1,6 +1,8 @@
-# ================================================================
+# _________________________________________________________________
 # HOSPITAL OUTCOMES & READMISSION EXPLORER
 # BHDS2010 - Assignment 4: Shiny App
+#
+# By: Olivia Xu and Sophia Xu
 #
 # Research question:
 # How are patient demographics, hospital length of stay,
@@ -10,12 +12,10 @@
 # Dataset:
 # Diabetes 130-US Hospitals, 1999-2008
 # UCI Machine Learning Repository
-# ================================================================
+# _________________________________________________________________
 
 
-# ------------------------------------------------
 # 1. Load dataset
-# ------------------------------------------------
 
 library(shiny)
 library(ggplot2)
@@ -23,9 +23,7 @@ library(dplyr)
 library(DT)
 
 
-# ------------------------------------------------
 # 2. Load and clean data
-# ------------------------------------------------
 
 diabetes <- read.csv(
   "data/diabetic_data.csv",
@@ -55,10 +53,7 @@ diabetes_clean[] <- lapply(diabetes_clean, function(x) {
 })
 
 
-# ------------------------------------------------
 # 3. Create lookup tables
-# ------------------------------------------------
-
 # The mapping file contains three sections.
 # This function extracts each section by its header rather than relying on fixed row numbers.
 
@@ -123,9 +118,7 @@ admission_source_map <- get_lookup(
 )
 
 
-# ------------------------------------------------
 # 4. Add readable category labels
-# ------------------------------------------------
 
 diabetes_clean$admission_type <-
   admission_type_map$description[
@@ -166,9 +159,7 @@ diabetes_clean$admission_source[
 ] <- "Unknown / unmapped"
 
 
-# ------------------------------------------------
 # 5. Prepare age and readmission variables
-# ------------------------------------------------
 
 age_levels <- c(
   "[0-10)", "[10-20)", "[20-30)", "[30-40)",
@@ -207,9 +198,7 @@ diabetes_clean$readmitted_30 <- factor(
 )
 
 
-# ------------------------------------------------
 # 6. Helper function for safe percentages
-# ------------------------------------------------
 
 safe_rate <- function(x) {
   
@@ -221,9 +210,7 @@ safe_rate <- function(x) {
 }
 
 
-# ------------------------------------------------
 # 7. User Interface
-# ------------------------------------------------
 
 ui <- fluidPage(
   
@@ -245,10 +232,8 @@ ui <- fluidPage(
   ),
   
   sidebarLayout(
-    
-    # --------------------------------------------
+
     # Sidebar filters
-    # --------------------------------------------
     
     sidebarPanel(
       
@@ -322,18 +307,14 @@ ui <- fluidPage(
         "not unique patients."
       )
     ),
-    
-    # --------------------------------------------
+
     # Main application content
-    # --------------------------------------------
     
     mainPanel(
       
       tabsetPanel(
-        
-        # ========================================
+
         # Tab 1: Overview
-        # ========================================
         
         tabPanel(
           
@@ -406,10 +387,8 @@ ui <- fluidPage(
           )
         ),
         
-        
-        # ========================================
+
         # Tab 2: Demographics
-        # ========================================
         
         tabPanel(
           
@@ -440,11 +419,8 @@ ui <- fluidPage(
           
           plotOutput("race_plot")
         ),
-        
-        
-        # ========================================
+
         # Tab 3: Hospital Stays
-        # ========================================
         
         tabPanel(
           
@@ -479,11 +455,8 @@ ui <- fluidPage(
           
           verbatimTextOutput("stay_test")
         ),
-        
-        
-        # ========================================
+
         # Tab 4: Admission and Readmission
-        # ========================================
         
         tabPanel(
           
@@ -519,10 +492,7 @@ ui <- fluidPage(
           plotOutput("readmission_plot")
         ),
         
-        
-        # ========================================
         # Tab 5: Treatment
-        # ========================================
         
         tabPanel(
           
@@ -555,10 +525,7 @@ ui <- fluidPage(
           tableOutput("treatment_summary")
         ),
         
-        
-        # ========================================
         # Tab 6: Data Explorer
-        # ========================================
         
         tabPanel(
           
@@ -589,16 +556,11 @@ ui <- fluidPage(
 )
 
 
-# ------------------------------------------------
 # Sever Logic
-# ------------------------------------------------
 
 server <- function(input, output, session) {
   
-  
-  # --------------------------------------------
   # Rest filters
-  # --------------------------------------------
   
   observeEvent(input$reset, {
     
@@ -638,11 +600,8 @@ server <- function(input, output, session) {
       value = c(1, 14)
     )
   })
-  
-  
-  # --------------------------------------------
+
   # Reactive filtered dataset
-  # --------------------------------------------
   
   filtered_data <- reactive({
     
@@ -666,10 +625,7 @@ server <- function(input, output, session) {
       )
   })
   
-  
-  # --------------------------------------------
   # Helper for empty data outputs
-  # --------------------------------------------
   
   check_data <- function(df) {
     
@@ -681,10 +637,7 @@ server <- function(input, output, session) {
     )
   }
   
-  
-  # ============================================
   # Tab 1: Overview
-  # ============================================
   
   output$total_encounters <- renderText({
     
@@ -781,10 +734,7 @@ server <- function(input, output, session) {
     )
   })
   
-  
-  # ============================================
   # Tab 2: Demographics
-  # ============================================
   
   output$age_plot <- renderPlot({
     
@@ -905,11 +855,8 @@ server <- function(input, output, session) {
       
       theme_minimal()
   })
-  
-  
-  # ============================================
+
   # Tab 3: Hospital Stays
-  # ============================================
   
   output$stay_plot <- renderPlot({
     
@@ -989,10 +936,7 @@ server <- function(input, output, session) {
     )
   })
   
-  
-  # ============================================
   # Tab 4: Admission and Readmission
-  # ============================================
   
   output$admission_plot <- renderPlot({
     
@@ -1138,10 +1082,7 @@ server <- function(input, output, session) {
       theme_minimal()
   })
   
-  
-  # ============================================
   # Tab 5: Treatment
-  # ============================================
   
   output$change_plot <- renderPlot({
     
@@ -1249,10 +1190,7 @@ server <- function(input, output, session) {
     )
   })
   
-  
-  # ============================================
   # Tab 6: Data Explorer
-  # ============================================
   
   output$data_table <- renderDT({
     
@@ -1296,10 +1234,7 @@ server <- function(input, output, session) {
     )
   })
   
-  
-  # --------------------------------------------
   # Download filtered data
-  # --------------------------------------------
   
   output$download_data <- downloadHandler(
     
@@ -1316,8 +1251,7 @@ server <- function(input, output, session) {
       
       df <- filtered_data()
       
-      # Do not include direct record identifiers
-      # in the downloaded user-facing dataset.
+      # Do not include direct record identifiers in the downloaded user-facing dataset.
       
       download_df <- df %>%
         select(
@@ -1336,10 +1270,7 @@ server <- function(input, output, session) {
   
 }
 
-
-# ------------------------------------------------
 # Launch Shiny App
-# ------------------------------------------------
 
 shinyApp(
   ui = ui,

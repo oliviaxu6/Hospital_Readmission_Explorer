@@ -5,6 +5,8 @@ account: orxu
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 18613758
-bundleId: 12922129
+bundleId: 12947108
 url: https://orxu.shinyapps.io/hospital_readmission_explorer/
 version: 1
+asMultiple: FALSE
+asStatic: FALSE
